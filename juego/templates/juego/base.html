@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" data-music="{% if preferencias_audio %}{{ preferencias_audio.musica_activada|yesno:'true,false' }}{% else %}false{% endif %}" data-effects="{% if preferencias_audio %}{{ preferencias_audio.efectos_activados|yesno:'true,false' }}{% else %}true{% endif %}" data-music-volume="{% if preferencias_audio %}{{ preferencias_audio.volumen_musica }}{% else %}25{% endif %}" data-effects-volume="{% if preferencias_audio %}{{ preferencias_audio.volumen_efectos }}{% else %}65{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Seven Deadly Memory{% endblock %}</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'juego/css/estilos.css' %}">
+
+    {% block estilos %}{% endblock %}
+</head>
+<body>
+
+    <header>
+        <h1>Seven Deadly Memory</h1>
+    </header>
+
+    <main>
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>Seven Deadly Memory</p>
+    </footer>
+
+    <script src="{% static 'juego/js/audio.js' %}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

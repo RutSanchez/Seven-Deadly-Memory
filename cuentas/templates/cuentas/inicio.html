@@ -1,0 +1,37 @@
+
+{% extends "juego/base.html" %}
+
+{% block titulo %}Inicio | Seven Deadly Memory{% endblock %}
+
+{% block contenido %}
+<section class="panel">
+    <h2>¡Bienvenido a Seven Deadly Memory!</h2>
+
+    <p>Hola, {{ request.user.username }}.</p>
+    <p>Pon a prueba tu memoria y supera los diferentes niveles.</p>
+
+    <div class="acciones-inicio">
+        <h3>Selecciona tu dificultad</h3>
+
+        <form method="post" action="{% url 'juego:nueva' %}">
+            {% csrf_token %}
+
+            <label for="nivel">Nivel de dificultad:</label>
+
+            <select name="nivel" id="nivel" required>
+                <option value="facil">Fácil</option>
+                <option value="normal">Normal</option>
+                <option value="dificil">Difícil</option>
+            </select>
+
+            <button type="submit">Comenzar a jugar</button>
+        </form>
+    </div>
+
+    <p><a href="{% url 'cuentas:perfil' %}">Mi perfil</a> · <a href="{% url 'juego:clasificacion' %}">Clasificación</a></p>
+    <form method="post" action="{% url 'cuentas:logout' %}">
+        {% csrf_token %}
+        <button type="submit">Cerrar sesión</button>
+    </form>
+</section>
+{% endblock %}

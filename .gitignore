@@ -1,0 +1,9 @@
+.env
+*.dump
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+.venv/
+
+caddy-local-root.crt

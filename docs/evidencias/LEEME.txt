@@ -1,0 +1,136 @@
+EVIDENCIAS DEL PROYECTO
+SEVEN DEADLY MEMORY
+
+Esta carpeta contiene las capturas de pantalla que documentan los avances realizados durante el desarrollo del proyecto.
+
+REGISTRO DE EVIDENCIAS
+
+E04_configuracion_entorno_virtual.png
+Configuración y activación del entorno virtual de Python.
+
+E06_instalacion_dependencias.png
+Instalación de las dependencias del proyecto.
+
+E07_configuracion_django_y_check.png
+Configuración de Django y comprobación del sistema.
+
+E08_generacion_migraciones.png
+Generación de las migraciones de la aplicación juego.
+
+E09_PRUEBAS AUTOMATIZADAS.png
+Ejecución de las pruebas automatizadas.
+
+E10_conexion_y_migraciones_postgresql.png
+Conexión y aplicación de migraciones en PostgreSQL.
+
+E11_migraciones_verificadas.png
+Verificación de las migraciones aplicadas.
+
+E12_pruebas_automatizadas_aprobadas.png
+Resultado final de las 29 pruebas automatizadas aprobadas.
+
+## ETAPA 2 
+
+– MODELO DE DATOS
+
+- E13_Modelo_de_datos_01.png
+ Descripción general y modelos del sistema.
+
+- E14_Modelo_de_datos_02.png
+ Campos de PerfilJugador y Partida.
+
+- E15_Modelo_de_datos_03.png
+ Modelo Movimiento, restricciones y relaciones entre modelos.
+
+- E16_Modelo_de_datos_04_Diagrama.png
+ Diagrama completo de relaciones entre los modelos.
+
+– RUTAS DEL SISTEMA
+
+- E17_Rutas_del_sistema_01.png
+ Captura de la tabla de rutas mínimas del sistema, donde se muestran los métodos HTTP, las direcciones y la función de cada ruta.
+
+- E18_Rutas_del_sistema_02.png
+ Captura de la descripción general de las rutas, su organización por funciones, el flujo general de navegación y la conclusión del documento.
+
+– DIAGRAMA DE ARQUITECTURA
+
+- E19_Diagrama_de_arquitectura_01.png
+ Diagrama general de arquitectura de Seven Deadly Memory y comunicación entre sus componentes.
+
+- E20_Diagrama_de_arquitectura_02.png
+ Descripción de los componentes, funciones, puertos, redes y funcionamiento general de la arquitectura.
+
+## ETAPA 3 – IMPLEMENTACIÓN DEL JUEGO
+
+– FINALIZACIÓN DE PARTIDAS
+
+- E21_Confirmacion_abandonar_partida.png  
+ Muestra el mensaje de confirmación antes de abandonar una partida en curso.
+
+- E22_Resultado_partida_abandonada.png  
+ Muestra el resultado de una partida abandonada, con puntuación de cero.
+
+- E23_Resultado_partida_ganada.png  
+ Muestra una partida ganada y los datos finales de puntuación, errores, movimientos y duración.
+
+- E24_Resultado_partida_perdida.png  
+ Muestra el resultado de una partida perdida al superar el límite de errores.
+
+- E25_Resultado_tiempo_agotado.png  
+ Muestra el resultado de una partida cuyo tiempo llegó a cero.
+
+– PRUEBAS DE CONEXIÓN Y RECUPERACIÓN
+
+- E26_Prueba_conexion_sin_red_reintentos.png  
+ Captura de la prueba de desconexión de red y los intentos de reenvío de la jugada.
+
+- E27_Recuperacion_conexion_respuestas_200.png  
+ Muestra las consultas de estado que vuelven a responder correctamente después de recuperar la conexión.
+
+- E28_Error_tras_reintentos_sin_conexion.png  
+ Muestra el mensaje presentado cuando no se logra completar una jugada después de los reintentos.
+
+- E29_Verificacion_estado_tras_recuperar_red.png  
+ Muestra la comunicación exitosa con el servidor después de restablecer la conexión.
+
+## ETAPA 4 – USUARIOS, ESTADÍSTICAS Y SONIDO
+
+– REGISTRO Y ACCESO DE USUARIOS
+
+- E31_Confirmacion_partida_activa.png  
+ Muestra el mensaje de confirmación cuando se intenta iniciar una nueva partida mientras existe otra en curso.
+
+- E32_Inicio_sesion.png  
+ Muestra la pantalla de inicio de sesión para acceder al sistema.
+
+- E33_Registro_usuario.png  
+ Muestra el formulario de creación de cuenta y las validaciones de contraseña y datos del usuario.
+
+- E34_Pantalla_inicio.png  
+ Muestra la pantalla principal después de iniciar sesión, con selección de dificultad, acceso al perfil, clasificación y opción de cerrar sesión.
+
+– PERFIL, PREFERENCIAS Y ESTADÍSTICAS
+
+- E35_Perfil_preferencias_audio.png  
+ Muestra el perfil del usuario y los controles para activar y ajustar el volumen de la música y los efectos de sonido.
+
+- E38_Estadisticas_e_historial.png  
+ Muestra el resumen de partidas jugadas, ganadas y perdidas, porcentaje de victorias, mejor puntuación, estadísticas por dificultad e historial de partidas.
+
+- E39_Historial_paginado.png  
+ Muestra la navegación entre páginas del historial de partidas mediante la paginación.
+
+- E40_Estadisticas_actualizadas.png  
+ Muestra las estadísticas actualizadas del usuario después de jugar varias partidas, incluyendo los resultados por dificultad.
+
+– CLASIFICACIÓN Y RESULTADOS
+
+- E36_Clasificacion_por_dificultad.png  
+ Muestra la clasificación organizada por niveles de dificultad: Fácil, Normal y Difícil.
+
+- E37_Resultado_partida.png  
+ Muestra el resultado de una partida con su estado, puntuación, errores, movimientos y duración, además de la reproducción del sonido del resultado.
+
+- E41_Clasificacion_con_resultado.png  
+ Muestra la clasificación con una victoria registrada, incluyendo posición, jugador, puntuación, duración y fecha.

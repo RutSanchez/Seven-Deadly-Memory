@@ -1,0 +1,33 @@
+
+{% extends "juego/base.html" %}
+
+{% block titulo %}Iniciar sesión | Seven Deadly Memory{% endblock %}
+
+{% block contenido %}
+<section class="panel">
+    <h2>Iniciar sesión</h2>
+    <p>Ingresa tus datos para continuar jugando.</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ formulario.non_field_errors }}
+
+        {% for campo in formulario %}
+            <div class="campo-formulario">
+                {{ campo.label_tag }}
+                {{ campo }}
+                {% for error in campo.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Ingresar</button>
+    </form>
+
+    <p>¿No tienes una cuenta?
+        <a href="{% url 'cuentas:registro' %}">Regístrate aquí</a>
+    </p>
+</section>
+{% endblock %}

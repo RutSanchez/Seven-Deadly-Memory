@@ -1,0 +1,67 @@
+
+{% extends "juego/base.html" %}
+{% load static %}
+
+{% block titulo %}Partida | Seven Deadly Memory{% endblock %}
+
+{% block contenido %}
+
+<section
+    id="juego-app"
+    class="juego-contenedor"
+    data-partida-id="{{ partida.id }}"
+    data-estado-url="{% url 'juego:estado' partida.id %}"
+    data-accion-url="{% url 'juego:accion' partida.id %}"
+    data-abandonar-url="{% url 'juego:abandonar' partida.id %}"
+>
+    {% csrf_token %}
+
+    <h2>Seven Deadly Memory</h2>
+
+    <p class="nivel">
+        Nivel: <strong>{{ partida.dificultad|title }}</strong>
+    </p>
+
+    <div class="estadisticas">
+        <div>
+            <span>Tiempo</span>
+            <strong id="tiempo">--:--</strong>
+        </div>
+
+        <div>
+            <span>Errores</span>
+            <strong id="errores">0</strong>
+        </div>
+
+        <div>
+            <span>Movimientos</span>
+            <strong id="movimientos">0</strong>
+        </div>
+
+        <div>
+            <span>Parejas</span>
+            <strong id="parejas">0</strong>
+        </div>
+    </div>
+
+    <div id="mensaje-juego" role="status">
+        Preparando partida...
+    </div>
+
+    <div
+        id="tablero"
+        class="tablero"
+        data-filas="{{ nivel.filas }}"
+        data-columnas="{{ nivel.columnas }}"
+    ></div>
+
+    <button type="button" id="btn-abandonar">
+        Abandonar partida
+    </button>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'juego/js/juego.js' %}"></script>
+{% endblock %}

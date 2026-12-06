@@ -1,0 +1,32 @@
+{% extends "juego/base.html" %}
+{% block titulo %}Clasificación | Seven Deadly Memory{% endblock %}
+{% block contenido %}
+<section class="panel">
+    <h2>Clasificación</h2>
+    <p>Los mejores diez jugadores por dificultad. Solo se consideran partidas ganadas.</p>
+    {% for nivel in niveles %}
+        <h3>{{ nivel.nombre }}</h3>
+        {% if nivel.jugadores %}
+            <div class="tabla-historial">
+                <table>
+                    <thead><tr><th>Posición</th><th>Jugador</th><th>Puntaje</th><th>Duración</th><th>Fecha</th></tr></thead>
+                    <tbody>
+                    {% for jugador in nivel.jugadores %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ jugador.usuario }}</td>
+                            <td>{{ jugador.puntaje }}</td>
+                            <td>{{ jugador.duracion|floatformat:1 }} s</td>
+                            <td>{{ jugador.fecha|date:"d/m/Y H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p>Aún no hay victorias registradas en este nivel.</p>
+        {% endif %}
+    {% endfor %}
+    <a href="{% url 'cuentas:inicio' %}">Volver al inicio</a>
+</section>
+{% endblock %}

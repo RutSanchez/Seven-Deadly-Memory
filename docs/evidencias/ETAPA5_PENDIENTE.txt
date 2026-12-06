@@ -1,0 +1,1 @@
+La configuración inicial de Docker está preparada. Aún falta ejecutar docker compose up --build, comprobar los tres servicios, verificar persistencia y guardar evidencias reales. No registrar como completada hasta ejecutar las pruebas en el equipo.

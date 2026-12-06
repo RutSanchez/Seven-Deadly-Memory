@@ -1,0 +1,55 @@
+﻿{% extends "juego/base.html" %}
+
+{% block titulo %}Resultado | Seven Deadly Memory{% endblock %}
+
+{% block contenido %}
+<section class="juego-contenedor resultado-contenedor">
+    <h2>Resultado de la partida</h2>
+    <button type="button" id="btn-sonido-resultado">Reproducir sonido del resultado</button>
+
+    {% if partida.estado == "GANADA" %}
+        <h3>Â¡Felicidades! Â¡Ganaste!</h3>
+    {% elif partida.estado == "PERDIDA" %}
+        <h3>Â¡Se terminaron los intentos!</h3>
+    {% elif partida.estado == "TIEMPO_AGOTADO" %}
+        <h3>Â¡Se agotÃ³ el tiempo!</h3>
+    {% elif partida.estado == "ABANDONADA" %}
+        <h3>Partida abandonada</h3>
+    {% endif %}
+
+    <div class="estadisticas">
+        <div><span>Nivel</span><strong>{{ partida.get_dificultad_display }}</strong></div>
+        <div><span>Estado</span><strong>{{ partida.get_estado_display }}</strong></div>
+        <div><span>Puntaje</span><strong>{{ partida.puntaje }}</strong></div>
+        <div><span>Errores</span><strong>{{ partida.errores }}</strong></div>
+        <div><span>Movimientos</span><strong>{{ partida.movimientos }}</strong></div>
+        <div><span>DuraciÃ³n</span><strong>{{ partida.duracion_segundos|default_if_none:"-" }} segundos</strong></div>
+    </div>
+
+    <form method="post" action="{% url 'juego:nueva' %}">
+        {% csrf_token %}
+        <input type="hidden" name="nivel" value="{{ partida.dificultad }}">
+        <button type="submit">Volver a jugar</button>
+    </form>
+    <p><a href="{% url 'cuentas:perfil' %}">Mi perfil y preferencias de audio</a></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const boton = document.getElementById("btn-sonido-resultado");
+    if (!boton) return;
+
+    const evento = "{% if partida.estado == 'GANADA' %}victory{% else %}defeat{% endif %}";
+
+    window.SevenAudio?.play(evento);
+
+    boton.addEventListener("click", () => {
+        window.SevenAudio?.play(evento);
+        boton.textContent = "Reproducir nuevamente";
+    });
+});
+</script>
+{% endblock %}
+

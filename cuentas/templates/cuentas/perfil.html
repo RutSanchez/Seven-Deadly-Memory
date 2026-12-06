@@ -1,0 +1,132 @@
+{% extends "juego/base.html" %}
+{% block titulo %}Mi perfil | Seven Deadly Memory{% endblock %}
+{% block contenido %}
+<section class="panel perfil-contenedor">
+    <h2>Mi perfil</h2>
+    <p>Bienvenida, {{ request.user.username }}.</p>
+
+    <h3>Preferencias de sonido</h3>
+    <section class="panel" id="preferencias-audio" data-url="{% url 'cuentas:preferencias_audio' %}">
+        {% csrf_token %}
+        <p>La música ambiental y los efectos se generan dentro del juego; no se utilizan canciones ni sonidos de terceros.</p>
+        <label><input type="checkbox" id="musica-activada" {% if preferencias_audio.musica_activada %}checked{% endif %}> Música de fondo</label>
+        <label for="volumen-musica">Volumen de música: <span id="valor-musica">{{ preferencias_audio.volumen_musica }}</span>%</label>
+        <input type="range" id="volumen-musica" min="0" max="100" value="{{ preferencias_audio.volumen_musica }}">
+        <label><input type="checkbox" id="efectos-activados" {% if preferencias_audio.efectos_activados %}checked{% endif %}> Efectos de sonido</label>
+        <label for="volumen-efectos">Volumen de efectos: <span id="valor-efectos">{{ preferencias_audio.volumen_efectos }}</span>%</label>
+        <input type="range" id="volumen-efectos" min="0" max="100" value="{{ preferencias_audio.volumen_efectos }}">
+        <button type="button" id="guardar-audio">Guardar preferencias</button>
+        <p id="estado-audio" role="status" aria-live="polite"></p>
+    </section>
+
+    <h3>Resumen de partidas</h3>
+    <div class="estadisticas">
+        <div><span>Partidas jugadas</span><strong>{{ total }}</strong></div>
+        <div><span>Partidas ganadas</span><strong>{{ ganadas }}</strong></div>
+        <div><span>Partidas perdidas</span><strong>{{ perdidas }}</strong></div>
+        <div><span>Porcentaje de victorias</span><strong>{{ porcentaje }}%</strong></div>
+        <div><span>Mejor puntaje</span><strong>{{ mejor_puntaje }}</strong></div>
+        <div>
+            <span>Duración promedio de victorias</span>
+            <strong>{% if duracion_promedio != None %}{{ duracion_promedio|floatformat:1 }} segundos{% else %}-{% endif %}</strong>
+        </div>
+    </div>
+
+    <h3>Estadísticas por dificultad</h3>
+    <div class="estadisticas">
+        {% for nivel in estadisticas_nivel %}
+            <div>
+                <span>{{ nivel.nivel }}</span>
+                <strong>Jugadas: {{ nivel.jugadas }}</strong>
+                <strong>Ganadas: {{ nivel.ganadas }}</strong>
+                <strong>Mejor puntaje: {{ nivel.mejor }}</strong>
+                <strong>Tiempo promedio: {% if nivel.duracion_promedio != None %}{{ nivel.duracion_promedio|floatformat:1 }} s{% else %}-{% endif %}</strong>
+            </div>
+        {% empty %}
+            <p>Aún no hay estadísticas.</p>
+        {% endfor %}
+    </div>
+
+    <h3>Historial de partidas</h3>
+    {% if historial %}
+        <div class="tabla-historial">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Nivel</th>
+                        <th>Resultado</th>
+                        <th>Duración</th>
+                        <th>Puntaje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for partida in historial %}
+                        <tr>
+                            <td>{{ partida.inicio_servidor|date:"d/m/Y H:i" }}</td>
+                            <td>{{ partida.get_dificultad_display }}</td>
+                            <td>{{ partida.get_estado_display }}</td>
+                            <td>{% if partida.duracion_segundos != None %}{{ partida.duracion_segundos|floatformat:1 }} s{% else %}-{% endif %}</td>
+                            <td>{{ partida.puntaje }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="paginacion">
+            {% if historial.has_previous %}
+                <a href="?pagina={{ historial.previous_page_number }}">Anterior</a>
+            {% endif %}
+            <span>Página {{ historial.number }} de {{ historial.paginator.num_pages }}</span>
+            {% if historial.has_next %}
+                <a href="?pagina={{ historial.next_page_number }}">Siguiente</a>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>Aún no has jugado ninguna partida.</p>
+    {% endif %}
+
+    <a href="{% url 'cuentas:inicio' %}">Volver al inicio</a>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const panel = document.getElementById("preferencias-audio");
+    if (!panel) return;
+    const csrf = panel.querySelector("[name=csrfmiddlewaretoken]").value;
+    const musica = document.getElementById("musica-activada");
+    const efectos = document.getElementById("efectos-activados");
+    const volumenMusica = document.getElementById("volumen-musica");
+    const volumenEfectos = document.getElementById("volumen-efectos");
+    const estado = document.getElementById("estado-audio");
+    volumenMusica.addEventListener("input", () => document.getElementById("valor-musica").textContent = volumenMusica.value);
+    volumenEfectos.addEventListener("input", () => document.getElementById("valor-efectos").textContent = volumenEfectos.value);
+    document.getElementById("guardar-audio").addEventListener("click", async () => {
+        estado.textContent = "Guardando...";
+        try {
+            const response = await fetch(panel.dataset.url, {
+                method: "POST",
+                headers: {"Content-Type": "application/json", "X-CSRFToken": csrf},
+                body: JSON.stringify({
+                    musica_activada: musica.checked,
+                    efectos_activados: efectos.checked,
+                    volumen_musica: Number(volumenMusica.value),
+                    volumen_efectos: Number(volumenEfectos.value)
+                })
+            });
+            const data = await response.json();
+            if (!response.ok || !data.ok) throw new Error(data.error || "No se pudieron guardar las preferencias.");
+            window.SevenAudio?.setPreferences({
+                music: musica.checked, effects: efectos.checked,
+                musicVolume: Number(volumenMusica.value) / 100,
+                effectsVolume: Number(volumenEfectos.value) / 100
+            });
+            estado.textContent = "Preferencias guardadas correctamente.";
+        } catch (error) { estado.textContent = error.message; }
+    });
+});
+</script>
+{% endblock %}
