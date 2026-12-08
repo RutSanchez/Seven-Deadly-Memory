@@ -1,6 +1,9 @@
 EVIDENCIAS DEL PROYECTO
 SEVEN DEADLY MEMORY
 
+
+## ETAPA 1 
+
 Esta carpeta contiene las capturas de pantalla que documentan los avances realizados durante el desarrollo del proyecto.
 
 REGISTRO DE EVIDENCIAS
