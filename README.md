@@ -9,10 +9,9 @@ servidor Linux y expuesto a internet mediante un túnel de Cloudflare.
 ## Integrantes
 
 | N.° | Nombre completo | Número de cuenta |
-| 1 | Rut Nohemi Sanchez Garcia 202020060043
-| 2 | Nelson Javier Guerra Nolasco 202320020194
-
----
+|:---:|---|:---:|
+| 1 | Rut Nohemi Sanchez Garcia | 202020060043 |
+| 2 | Nelson Javier Guerra Nolasco | 202320020194 |
 
 ## Contenido
 
