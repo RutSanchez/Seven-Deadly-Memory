@@ -1,0 +1,35 @@
+{% extends "web/base.html" %}
+{% block titulo %}Elegir dificultad · Seven Deadly Memory{% endblock %}
+{% block contenido %}
+<h1 class="titulo-pagina">Elige tu dificultad</h1>
+
+{% if en_curso %}
+<section class="aviso aviso-info">
+    <p>Tienes una partida <strong>{{ en_curso.dificultad_nombre }}</strong> en curso. El tiempo sigue corriendo en el servidor.</p>
+    <a class="btn btn-primario btn-chico" href="{% url 'partida' en_curso.id %}">Continuar partida</a>
+</section>
+{% endif %}
+
+<section class="rejilla rejilla-3">
+{% for n in niveles %}
+    <article class="tarjeta nivel nivel-{{ n.codigo }}">
+        <h2>{{ n.nombre }}</h2>
+        <p class="nivel-tablero">{{ n.filas }} × {{ n.columnas }} <small>{{ n.parejas }} parejas</small></p>
+        <dl class="datos">
+            <div><dt>Tiempo</dt><dd>{{ n.limite_segundos }} s</dd></div>
+            <div><dt>Fallos permitidos</dt><dd>{{ n.fallos_permitidos }}</dd></div>
+            <div><dt>Vista previa</dt><dd>{% if n.vista_previa %}{{ n.vista_previa }} s{% else %}Ninguna{% endif %}</dd></div>
+            <div><dt>Fallo visible</dt><dd>{{ n.tiempo_muestra }} s</dd></div>
+            <div><dt>Multiplicador</dt><dd>× {{ n.multiplicador }}</dd></div>
+        </dl>
+        <form method="post" action="{% url 'nueva' %}">
+            {% csrf_token %}
+            <input type="hidden" name="nivel" value="{{ n.codigo }}">
+            <button type="submit" class="btn btn-nivel btn-bloque">Comenzar</button>
+        </form>
+    </article>
+{% empty %}
+    <p class="nota">No se pudo cargar el catálogo de niveles.</p>
+{% endfor %}
+</section>
+{% endblock %}

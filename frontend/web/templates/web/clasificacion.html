@@ -1,0 +1,36 @@
+{% extends "web/base.html" %}
+{% load formato %}
+{% block titulo %}Clasificación · Seven Deadly Memory{% endblock %}
+{% block body_class %}nivel-{{ nivel }}{% endblock %}
+{% block contenido %}
+<h1 class="titulo-pagina">Clasificación</h1>
+<p class="nota">Los diez mejores puntajes por dificultad. Solo cuentan partidas ganadas y un resultado por jugador
+    (desempate: menor duración y luego fecha).</p>
+
+<nav class="pestanas" aria-label="Dificultad">
+    {% for n in niveles %}
+    <a class="pestana pestana-{{ n }}{% if n == nivel %} activa{% endif %}" href="?nivel={{ n }}" {% if n == nivel %}aria-current="page"{% endif %}>{{ n|capfirst }}</a>
+    {% endfor %}
+</nav>
+
+<section class="tarjeta">
+    <h2><span class="punto punto-{{ nivel }}"></span>{{ datos.nombre }}</h2>
+    {% if datos.jugadores %}
+    <div class="tabla-envoltura">
+    <table class="tabla tabla-rank">
+        <thead><tr><th>#</th><th>Jugador</th><th>Puntaje</th><th>Duración</th><th>Fecha</th></tr></thead>
+        <tbody>
+        {% for j in datos.jugadores %}
+            <tr{% if forloop.counter <= 3 %} class="podio podio-{{ forloop.counter }}"{% endif %}>
+                <td>{{ forloop.counter|posicion }}</td><td>{{ j.usuario }}</td><td>{{ j.puntaje }}</td>
+                <td>{{ j.duracion_segundos|seg1 }}</td><td>{{ j.fecha|fecha }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="nota">Aún no hay victorias en este nivel. ¡Sé el primero!</p>
+    {% endif %}
+</section>
+{% endblock %}

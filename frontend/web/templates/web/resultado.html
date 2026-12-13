@@ -1,0 +1,46 @@
+{% extends "web/base.html" %}
+{% load static formato %}
+{% block titulo %}Resultado · Seven Deadly Memory{% endblock %}
+{% block body_class %}nivel-{{ p.dificultad }}{% endblock %}
+{% block contenido %}
+<section class="resultado resultado-{{ p.estado|clase_estado }}" id="resultado-app"
+         data-evento="{% if p.estado == 'GANADA' %}victoria{% else %}derrota{% endif %}">
+    <p class="resultado-sobre">Resultado de la partida</p>
+    <h1 class="resultado-titulo">
+        {% if p.estado == "GANADA" %}¡Victoria!
+        {% elif p.estado == "PERDIDA" %}Te quedaste sin fallos
+        {% elif p.estado == "TIEMPO_AGOTADO" %}Se agotó el tiempo
+        {% else %}Partida abandonada{% endif %}
+    </h1>
+    {% if p.estado == "GANADA" %}<p class="resultado-puntaje">{{ p.puntaje }} <small>puntos</small></p>{% endif %}
+
+    <div class="stats">
+        <div class="stat"><span>Nivel</span><strong>{{ p.dificultad_nombre }}</strong></div>
+        <div class="stat"><span>Estado</span><strong>{% if p.estado == "GANADA" %}Ganada{% elif p.estado == "PERDIDA" %}Perdida{% elif p.estado == "TIEMPO_AGOTADO" %}Tiempo agotado{% else %}Abandonada{% endif %}</strong></div>
+        <div class="stat"><span>Puntaje</span><strong>{{ p.puntaje }}</strong></div>
+        <div class="stat"><span>Duración</span><strong>{{ p.duracion_segundos|seg1 }}</strong></div>
+        <div class="stat"><span>Fallos</span><strong>{{ p.errores }} / {{ p.errores_max }}</strong></div>
+        <div class="stat"><span>Movimientos</span><strong>{{ p.movimientos }}</strong></div>
+    </div>
+
+    {% if celdas %}
+    <h2 class="subtitulo">Así estaba el tablero</h2>
+    <div class="tablero tablero-final" data-cols="{{ cols }}">
+        {% for c in celdas %}<span class="celda-final{% if c.ok %} celda-ok{% endif %}">{{ c.simbolo }}</span>{% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="acciones acciones-centro">
+        <form method="post" action="{% url 'nueva' %}">
+            {% csrf_token %}
+            <input type="hidden" name="nivel" value="{{ p.dificultad }}">
+            <button type="submit" class="btn btn-primario">Volver a jugar ({{ p.dificultad_nombre }})</button>
+        </form>
+        <a class="btn btn-secundario" href="{% url 'jugar' %}">Cambiar de nivel</a>
+        <a class="btn btn-fantasma" href="{% url 'clasificacion' %}">Clasificación</a>
+        <a class="btn btn-fantasma" href="{% url 'historial' %}">Historial</a>
+    </div>
+    <p class="centrado"><button type="button" class="btn btn-fantasma btn-chico" id="btn-sonido-resultado">🔊 Reproducir sonido del resultado</button></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'web/js/resultado.js' %}"></script>{% endblock %}

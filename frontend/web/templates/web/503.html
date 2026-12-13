@@ -1,0 +1,10 @@
+{% extends "web/base.html" %}
+{% block titulo %}Servicio no disponible · Seven Deadly Memory{% endblock %}
+{% block contenido %}
+<section class="tarjeta tarjeta-centro">
+    <p class="codigo-error">503</p>
+    <h1>El servidor del juego no responde</h1>
+    <p>No pudimos comunicarnos con el servicio del juego. Tu partida sigue guardada: inténtalo de nuevo en unos segundos.</p>
+    <p><a class="btn btn-primario" href="">Reintentar</a></p>
+</section>
+{% endblock %}

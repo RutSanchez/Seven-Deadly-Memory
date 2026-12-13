@@ -1,0 +1,42 @@
+{% extends "web/base.html" %}
+{% block titulo %}Seven Deadly Memory · Juego de memoria{% endblock %}
+{% block contenido %}
+<section class="hero">
+    <p class="hero-sobre">Un juego de memoria con siete pecados</p>
+    <h1 class="hero-titulo">Seven Deadly <span>Memory</span></h1>
+    <p class="hero-texto">Voltea las cartas de dos en dos, recuerda dónde está cada símbolo y encuentra todas las parejas
+        antes de que se acabe el tiempo o los fallos permitidos.</p>
+    <div class="hero-acciones">
+        <a class="btn btn-primario btn-grande" href="{% url 'jugar' %}">Jugar ahora</a>
+        <a class="btn btn-secundario btn-grande" href="{% url 'instrucciones' %}">Cómo se juega</a>
+    </div>
+    <ul class="hero-cartas" aria-hidden="true">
+        <li class="mini-carta mini-carta-1"><span>🍎</span></li>
+        <li class="mini-carta mini-carta-2"><span>🍇</span></li>
+        <li class="mini-carta mini-carta-3"><span>🍒</span></li>
+    </ul>
+</section>
+
+<section class="rejilla rejilla-3">
+    <article class="tarjeta nivel nivel-facil">
+        <h2>Fácil</h2>
+        <p>Calienta la memoria con una vista previa generosa y mucho margen de error.</p>
+    </article>
+    <article class="tarjeta nivel nivel-normal">
+        <h2>Normal</h2>
+        <p>Más cartas, menos ayuda y una vista previa breve. Un reto equilibrado.</p>
+    </article>
+    <article class="tarjeta nivel nivel-dificil">
+        <h2>Difícil</h2>
+        <p>Tablero grande, sin vista previa y cartas que se ocultan casi al instante.</p>
+    </article>
+</section>
+
+<section class="tarjeta destacado">
+    <div>
+        <h2>Compite en la clasificación</h2>
+        <p>Cada nivel tiene su propio ranking: gana partidas rápido y con pocos fallos para subir al podio.</p>
+    </div>
+    <a class="btn btn-secundario" href="{% url 'clasificacion' %}">Ver clasificación</a>
+</section>
+{% endblock %}

@@ -1,9 +1,17 @@
+# Secretos (nunca al repositorio)
 .env
-*.dump
+*.env
+!.env.example
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
 db.sqlite3
 staticfiles/
-.venv/
+.sessions/
 
-caddy-local-root.crt
+# Respaldos y datos locales
+*.dump
+*.sql
+respaldos/

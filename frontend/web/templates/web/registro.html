@@ -1,0 +1,26 @@
+{% extends "web/base.html" %}
+{% block titulo %}Crear cuenta · Seven Deadly Memory{% endblock %}
+{% block contenido %}
+<section class="tarjeta tarjeta-form">
+    <h1>Crear cuenta</h1>
+    {% for e in errores.general %}<p class="error-form" role="alert">{{ e }}</p>{% endfor %}
+    <form method="post" class="form" novalidate>
+        {% csrf_token %}
+        <label class="campo"><span>Nombre de usuario</span>
+            <input type="text" name="username" value="{{ valores.username }}" autocomplete="username" autocapitalize="none" required autofocus>
+            {% for e in errores.username %}<small class="error">{{ e }}</small>{% endfor %}</label>
+        <label class="campo"><span>Correo electrónico</span>
+            <input type="email" name="email" value="{{ valores.email }}" autocomplete="email" required>
+            {% for e in errores.email %}<small class="error">{{ e }}</small>{% endfor %}</label>
+        <label class="campo"><span>Contraseña</span>
+            <input type="password" name="password" autocomplete="new-password" required>
+            {% for e in errores.password %}<small class="error">{{ e }}</small>{% endfor %}
+            <small class="ayuda">Mínimo 8 caracteres, no demasiado común ni solo números.</small></label>
+        <label class="campo"><span>Repite la contraseña</span>
+            <input type="password" name="password2" autocomplete="new-password" required>
+            {% for e in errores.password2 %}<small class="error">{{ e }}</small>{% endfor %}</label>
+        <button type="submit" class="btn btn-primario btn-bloque">Registrarme</button>
+    </form>
+    <p class="nota">¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p>
+</section>
+{% endblock %}

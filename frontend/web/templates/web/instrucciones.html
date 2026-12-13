@@ -1,0 +1,74 @@
+{% extends "web/base.html" %}
+{% block titulo %}Instrucciones · Seven Deadly Memory{% endblock %}
+{% block contenido %}
+<h1 class="titulo-pagina">Instrucciones</h1>
+
+<section class="tarjeta">
+    <h2>Reglas</h2>
+    <ol class="lista-reglas">
+        <li>El tablero tiene cada símbolo exactamente <strong>dos veces</strong>, boca abajo y en orden aleatorio.</li>
+        <li>En cada turno volteas <strong>dos cartas</strong>. Si son iguales, quedan descubiertas: ¡pareja encontrada!</li>
+        <li>Si son distintas cuenta <strong>un fallo</strong> y ambas se ocultan tras el tiempo de muestra del nivel.</li>
+        <li>No puedes voltear una carta ya emparejada, la misma carta dos veces ni una tercera carta mientras hay dos visibles.</li>
+        <li>Ganas si encuentras <strong>todas las parejas</strong> antes de que acabe el tiempo y sin superar los fallos permitidos.</li>
+    </ol>
+</section>
+
+<section class="tarjeta">
+    <h2>Ejemplo de turnos</h2>
+    <div class="ejemplo">
+        <figure>
+            <div class="ejemplo-par"><span class="mini-carta mini-abierta">🍎</span><span class="mini-carta mini-abierta">🍌</span></div>
+            <figcaption><strong>Fallo</strong>: son distintas. Se suma un fallo y se ocultan.</figcaption>
+        </figure>
+        <figure>
+            <div class="ejemplo-par"><span class="mini-carta mini-abierta mini-ok">🍌</span><span class="mini-carta mini-abierta mini-ok">🍌</span></div>
+            <figcaption><strong>Pareja</strong>: quedan fijas con borde verde.</figcaption>
+        </figure>
+        <figure>
+            <div class="ejemplo-par"><span class="mini-carta">✦</span><span class="mini-carta">✦</span></div>
+            <figcaption>Memoriza la posición de lo que ya viste.</figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="tarjeta">
+    <h2>Controles</h2>
+    <ul class="lista-simple">
+        <li><strong>Computadora:</strong> clic sobre una carta, o <kbd>Tab</kbd> + <kbd>Enter</kbd> / <kbd>Espacio</kbd>.</li>
+        <li><strong>Teléfono o tableta:</strong> toca la carta.</li>
+        <li><strong>Sonido:</strong> el botón 🔊 siempre está visible; el audio inicia tras tu primera interacción.</li>
+        <li><strong>Abandonar:</strong> botón con confirmación. Cuenta como derrota con puntaje 0.</li>
+    </ul>
+</section>
+
+<section class="tarjeta">
+    <h2>Niveles</h2>
+    {% if niveles %}
+    <div class="tabla-envoltura">
+    <table class="tabla">
+        <thead><tr><th>Parámetro</th>{% for n in niveles %}<th>{{ n.nombre }}</th>{% endfor %}</tr></thead>
+        <tbody>
+            <tr><th scope="row">Tablero</th>{% for n in niveles %}<td>{{ n.filas }} × {{ n.columnas }} ({{ n.parejas }} parejas)</td>{% endfor %}</tr>
+            <tr><th scope="row">Tiempo límite</th>{% for n in niveles %}<td>{{ n.limite_segundos }} s</td>{% endfor %}</tr>
+            <tr><th scope="row">Fallos permitidos</th>{% for n in niveles %}<td>{{ n.fallos_permitidos }}</td>{% endfor %}</tr>
+            <tr><th scope="row">Vista previa inicial</th>{% for n in niveles %}<td>{% if n.vista_previa %}{{ n.vista_previa }} s{% else %}Sin vista previa{% endif %}</td>{% endfor %}</tr>
+            <tr><th scope="row">Cartas visibles tras un fallo</th>{% for n in niveles %}<td>{{ n.tiempo_muestra }} s</td>{% endfor %}</tr>
+            <tr><th scope="row">Multiplicador</th>{% for n in niveles %}<td>× {{ n.multiplicador }}</td>{% endfor %}</tr>
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="nota">Los parámetros de cada nivel se muestran al elegir dificultad.</p>
+    {% endif %}
+    <p class="nota">La vista previa forma parte del tiempo límite. El tiempo oficial lo lleva el servidor: recargar la página no lo reinicia.</p>
+</section>
+
+<section class="tarjeta">
+    <h2>Puntuación</h2>
+    <p class="formula">Puntaje = (1000 + 5 × segundos restantes − 25 × fallos) × multiplicador</p>
+    <p>Mínimo de 100 × multiplicador si ganas. Derrota, tiempo agotado o abandono: puntaje 0. Solo las victorias entran a la clasificación.</p>
+</section>
+
+<p class="centrado"><a class="btn btn-primario btn-grande" href="{% url 'jugar' %}">Elegir dificultad</a></p>
+{% endblock %}

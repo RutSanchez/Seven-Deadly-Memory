@@ -1,0 +1,46 @@
+{% extends "web/base.html" %}
+{% load formato %}
+{% block titulo %}Mi perfil · Seven Deadly Memory{% endblock %}
+{% block contenido %}
+<h1 class="titulo-pagina">Mi perfil <small>{{ d.usuario.username }}</small></h1>
+
+<section class="tarjeta">
+    <h2>Resumen de partidas</h2>
+    <div class="stats">
+        <div class="stat"><span>Jugadas</span><strong>{{ d.jugadas }}</strong></div>
+        <div class="stat"><span>Ganadas</span><strong>{{ d.ganadas }}</strong></div>
+        <div class="stat"><span>Perdidas</span><strong>{{ d.perdidas }}</strong></div>
+        <div class="stat"><span>% de victorias</span><strong>{{ d.porcentaje_victorias }}%</strong></div>
+        <div class="stat"><span>Mejor puntaje</span><strong>{{ d.mejor_puntaje }}</strong></div>
+        <div class="stat"><span>Tiempo medio (victorias)</span><strong>{{ d.tiempo_promedio|seg1 }}</strong></div>
+    </div>
+</section>
+
+<section class="tarjeta">
+    <h2>Por dificultad</h2>
+    <div class="tabla-envoltura">
+    <table class="tabla">
+        <thead><tr><th>Nivel</th><th>Jugadas</th><th>Ganadas</th><th>Mejor puntaje</th><th>Tiempo medio</th></tr></thead>
+        <tbody>
+        {% for n in d.niveles %}
+            <tr><th scope="row"><span class="punto punto-{{ n.codigo }}"></span>{{ n.nombre }}</th>
+                <td>{{ n.jugadas }}</td><td>{{ n.ganadas }}</td><td>{{ n.mejor_puntaje }}</td><td>{{ n.tiempo_promedio|seg1 }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <p><a class="btn btn-secundario btn-chico" href="{% url 'historial' %}">Ver historial completo</a></p>
+</section>
+
+<section class="tarjeta">
+    <h2>Preferencias de sonido</h2>
+    <p class="nota">La música y los efectos se generan en tu navegador (Web Audio API). Los cambios se guardan automáticamente en tu perfil.</p>
+    <div class="panel-audio">
+        <label class="audio-fila"><input type="checkbox" data-audio="chk-musica"> Música de fondo</label>
+        <input type="range" min="0" max="100" data-audio="vol-musica" aria-label="Volumen de la música">
+        <label class="audio-fila"><input type="checkbox" data-audio="chk-efectos"> Efectos de sonido</label>
+        <input type="range" min="0" max="100" data-audio="vol-efectos" aria-label="Volumen de los efectos">
+        <p class="nota" data-audio="estado" role="status" aria-live="polite"></p>
+    </div>
+</section>
+{% endblock %}

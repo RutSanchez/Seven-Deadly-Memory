@@ -1,0 +1,43 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block titulo %}Partida {{ p.dificultad_nombre }} · Seven Deadly Memory{% endblock %}
+{% block body_class %}pagina-partida nivel-{{ p.dificultad }}{% endblock %}
+{% block contenido %}
+<section id="juego-app" class="juego"
+         data-nivel="{{ p.dificultad }}"
+         data-estado-url="{% url 'api_estado' pk %}"
+         data-accion-url="{% url 'api_accion' pk %}"
+         data-abandonar-url="{% url 'api_abandonar' pk %}"
+         data-resultado-url="{% url 'resultado' pk %}">
+
+    <div class="hud" aria-live="off">
+        <div class="hud-item hud-nivel"><span>Nivel</span><strong>{{ p.dificultad_nombre }}</strong></div>
+        <div class="hud-item hud-tiempo" id="hud-tiempo"><span>Tiempo</span><strong id="tiempo">--:--</strong></div>
+        <div class="hud-item" id="hud-fallos"><span>Fallos</span><strong id="errores">0 / {{ p.errores_max }}</strong></div>
+        <div class="hud-item"><span>Parejas</span><strong id="parejas">0 / {{ p.parejas_total }}</strong></div>
+        <div class="hud-item hud-extra"><span>Movimientos</span><strong id="movimientos">0</strong></div>
+    </div>
+
+    <div class="barra" aria-hidden="true"><div class="barra-relleno" id="barra-tiempo"></div></div>
+
+    <p id="mensaje-juego" class="mensaje-juego" role="status" aria-live="polite">Preparando partida…</p>
+
+    <div id="tablero" class="tablero" data-filas="{{ p.filas }}" data-columnas="{{ p.columnas }}" data-total="{{ p.total_cartas }}"></div>
+
+    <div class="acciones acciones-centro">
+        <button type="button" id="btn-abandonar" class="btn btn-peligro btn-chico">Abandonar partida</button>
+    </div>
+
+    <dialog id="dlg-abandonar" class="dialogo">
+        <form method="dialog">
+            <h2>¿Abandonar la partida?</h2>
+            <p>Contará como derrota con puntaje 0.</p>
+            <div class="acciones">
+                <button value="cancelar" class="btn btn-secundario">Seguir jugando</button>
+                <button value="confirmar" class="btn btn-peligro" id="btn-confirmar-abandono">Sí, abandonar</button>
+            </div>
+        </form>
+    </dialog>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'web/js/juego.js' %}"></script>{% endblock %}

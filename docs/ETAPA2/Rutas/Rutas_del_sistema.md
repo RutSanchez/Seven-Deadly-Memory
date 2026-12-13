@@ -25,6 +25,24 @@ En este documento se describen las rutas mínimas del sistema Seven Deadly Memor
 | GET | `/clasificacion/?nivel=facil\|normal\|dificil` | Muestra la clasificación según la dificultad seleccionada. |
 | GET | `/salud/` | Comprueba el estado del sistema y responde con código 200 si la base de datos responde. |
 
+## 2.1 Capas de rutas en la arquitectura final
+
+Las rutas de la tabla anterior las atiende el **frontend**. Las que empiezan por `/api/partidas/<uuid>/…`
+son *proxys*: el frontend añade el JWT de la sesión y reenvía la petición al backend a través de Nginx.
+El **backend** expone solo la API (`/api/…`), todas con JWT salvo registro, login, refresh, logout y salud:
+
+| Método | Ruta del backend (vía `http://nginx/api`) | Función |
+|---|---|---|
+| POST | `/api/auth/registro/` · `/api/auth/login/` · `/api/auth/refresh/` · `/api/auth/logout/` | Cuentas y tokens |
+| GET | `/api/auth/yo/` · `/api/perfil/` · `/api/historial/?pagina=N` | Datos del jugador |
+| GET, PUT | `/api/preferencias-audio/` | Preferencias de audio guardadas en el perfil |
+| GET | `/api/niveles/` · `/api/clasificacion/?nivel=facil\|normal\|dificil` | Catálogo y ranking |
+| GET | `/api/partidas/en-curso/` | ¿Hay una partida activa? |
+| POST | `/api/partidas/nueva/` | Crea partida (409 si ya hay una en curso y no se confirma) |
+| GET | `/api/partidas/<uuid>/estado/` | Estado público y segundos restantes |
+| POST | `/api/partidas/<uuid>/accion/` · `/api/partidas/<uuid>/abandonar/` | Jugada y abandono |
+| GET | `/api/salud/` | 200 si la base de datos responde |
+
 ## 3. Descripción general
 
 Las rutas se organizan según las funciones principales del sistema:

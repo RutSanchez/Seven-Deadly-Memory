@@ -1,0 +1,35 @@
+{% extends "web/base.html" %}
+{% load formato %}
+{% block titulo %}Historial · Seven Deadly Memory{% endblock %}
+{% block contenido %}
+<h1 class="titulo-pagina">Historial de partidas</h1>
+<section class="tarjeta">
+{% if d.partidas %}
+    <div class="tabla-envoltura">
+    <table class="tabla">
+        <thead><tr><th>Fecha</th><th>Nivel</th><th>Resultado</th><th>Duración</th><th>Fallos</th><th>Puntaje</th></tr></thead>
+        <tbody>
+        {% for p in d.partidas %}
+            <tr>
+                <td>{{ p.fecha|fecha }}</td>
+                <td><span class="punto punto-{{ p.dificultad }}"></span>{{ p.dificultad_nombre }}</td>
+                <td><span class="etiqueta etiqueta-{{ p.estado|clase_estado }}">{{ p.estado_nombre }}</span></td>
+                <td>{{ p.duracion_segundos|seg1 }}</td>
+                <td>{{ p.errores }}</td>
+                <td>{{ p.puntaje }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <nav class="paginacion" aria-label="Paginación">
+        {% if d.hay_anterior %}<a class="btn btn-secundario btn-chico" href="?pagina={{ d.pagina|add:'-1' }}">← Anterior</a>{% else %}<span></span>{% endif %}
+        <span>Página {{ d.pagina }} de {{ d.paginas }} · {{ d.total }} partidas</span>
+        {% if d.hay_siguiente %}<a class="btn btn-secundario btn-chico" href="?pagina={{ d.pagina|add:'1' }}">Siguiente →</a>{% else %}<span></span>{% endif %}
+    </nav>
+{% else %}
+    <p class="nota">Aún no has jugado ninguna partida.</p>
+    <p><a class="btn btn-primario" href="{% url 'jugar' %}">Jugar mi primera partida</a></p>
+{% endif %}
+</section>
+{% endblock %}

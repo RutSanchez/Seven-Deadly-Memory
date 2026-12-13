@@ -1,0 +1,18 @@
+{% extends "web/base.html" %}
+{% block titulo %}Partida en curso · Seven Deadly Memory{% endblock %}
+{% block contenido %}
+<section class="tarjeta tarjeta-centro">
+    <h1>Ya tienes una partida en curso</h1>
+    <p>Solo puede haber una partida activa por jugador. Si empiezas otra, la anterior quedará
+        <strong>abandonada</strong> (derrota con puntaje 0).</p>
+    <div class="acciones">
+        <form method="post" action="{% url 'nueva' %}">
+            {% csrf_token %}
+            <input type="hidden" name="nivel" value="{{ nivel }}">
+            <input type="hidden" name="confirmar" value="1">
+            <button type="submit" class="btn btn-peligro">Abandonar y empezar otra</button>
+        </form>
+        <a class="btn btn-primario" href="{% url 'partida' en_curso %}">Continuar la actual</a>
+    </div>
+</section>
+{% endblock %}

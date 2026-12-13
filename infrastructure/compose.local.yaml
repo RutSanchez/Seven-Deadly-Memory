@@ -1,0 +1,23 @@
+# Override SOLO para depuración en el servidor o en tu PC (NO usar en producción).
+# Publica el frontend y nginx únicamente en la interfaz loopback (127.0.0.1).
+#
+#   docker compose -f compose.yaml -f compose.local.yaml up -d
+#   curl http://127.0.0.1:8000/salud/            # frontend
+#   curl http://127.0.0.1:8080/api/salud/        # API a través de nginx
+#
+# Los puertos publicados necesitan una red con salida, por eso se añade `local-net`.
+services:
+  frontend:
+    ports:
+      - "127.0.0.1:${FRONTEND_LOCAL_PORT:-8000}:8000"
+    networks:
+      - local-net
+  nginx:
+    ports:
+      - "127.0.0.1:${NGINX_LOCAL_PORT:-8080}:80"
+    networks:
+      - local-net
+
+networks:
+  local-net:
+    driver: bridge
